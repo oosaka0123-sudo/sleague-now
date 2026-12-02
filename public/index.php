@@ -66,6 +66,25 @@ if (ENABLE_RANKING) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <?php render_seo_head(build_home_title(), SEO_HOME_DESCRIPTION, '/'); ?>
 <link rel="stylesheet" href="../assets/css/site.css?v=20261023-mobilefix">
+<style>
+/* From Uiverse.io by Nawsome - https://uiverse.io/Nawsome/odd-rat-61
+MIT License, Copyright (c) Nawsome */
+.site-header__title.sln-animated-title {display:flex;align-items:center;gap:.35em;min-width:0;}
+.sln-title-triangles {position:relative;display:inline-block;flex:none;width:.82em;height:.738em;color:#00b5c5;}
+.sln-title-tri {position:absolute;width:0;height:0;border-left:.13667em solid transparent;border-right:.13667em solid transparent;border-top:.246em solid currentColor;animation:sln-title-pulse 750ms ease-in infinite;}
+.sln-title-tri.is-invert {border-top:0;border-bottom:.246em solid currentColor;}
+.sln-title-tri:nth-child(1) {left:33.33333333333333%;top:0%;animation-delay:0ms;}
+.sln-title-tri:nth-child(2) {left:16.666666666666664%;top:33.33333333333333%;animation-delay:-125ms;}
+.sln-title-tri:nth-child(3) {left:33.33333333333333%;top:33.33333333333333%;animation-delay:0ms;}
+.sln-title-tri:nth-child(4) {left:50%;top:33.33333333333333%;animation-delay:-625ms;}
+.sln-title-tri:nth-child(5) {left:0%;top:66.66666666666666%;animation-delay:-250ms;}
+.sln-title-tri:nth-child(6) {left:16.666666666666664%;top:66.66666666666666%;animation-delay:-250ms;}
+.sln-title-tri:nth-child(7) {left:33.33333333333333%;top:66.66666666666666%;animation-delay:-375ms;}
+.sln-title-tri:nth-child(8) {left:50%;top:66.66666666666666%;animation-delay:-500ms;}
+.sln-title-tri:nth-child(9) {left:66.66666666666666%;top:66.66666666666666%;animation-delay:-500ms;}
+@keyframes sln-title-pulse {0%,16.666%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.sln-title-tri{animation:none;}}
+</style>
 </head>
 <body>
 
@@ -77,7 +96,9 @@ if (ENABLE_RANKING) {
   <?php render_header_nav('home'); ?>
   <div class="site-header__eyebrow"><?= h(SITE_TAGLINE) ?></div>
   <div class="site-header__title-row">
-    <h1 class="site-header__title"><?= h(SITE_NAME) ?></h1>
+    <!-- From Uiverse.io by Nawsome - https://uiverse.io/Nawsome/odd-rat-61
+MIT License, Copyright (c) Nawsome -->
+    <h1 class="site-header__title sln-animated-title"><span class="sln-title-triangles" aria-hidden="true"><span class="sln-title-tri is-invert"></span><span class="sln-title-tri is-invert"></span><span class="sln-title-tri"></span><span class="sln-title-tri is-invert"></span><span class="sln-title-tri is-invert"></span><span class="sln-title-tri"></span><span class="sln-title-tri is-invert"></span><span class="sln-title-tri"></span><span class="sln-title-tri is-invert"></span></span><span><?= h(SITE_NAME) ?></span></h1>
     <button
       type="button"
       class="site-share-button"
