@@ -1,0 +1,16 @@
+/* S.LEAGUE NOW: decorative scroll position, independent of page layout. */
+#sleague-scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10000;
+  height: 3px;
+  background: var(--accent, #2fb8c4);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  transition: transform 90ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sleague-scroll-progress { transition: none; }
+}
