@@ -338,6 +338,8 @@ function is_selected_issue(string $value, array $formValues): string
     '/contact.php'
 ); ?>
 <link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/scroll-motion.css?v=20261203">
+<script defer src="../assets/js/scroll-motion.js?v=20261203"></script>
 </head>
 <body>
 
