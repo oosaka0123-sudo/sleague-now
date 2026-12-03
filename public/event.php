@@ -38,7 +38,10 @@ if (!ENABLE_SCHEDULE || $group === null) {
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Not Found｜<?= h(SITE_NAME) ?></title>
 <?php if (!allow_indexing()): ?><meta name="robots" content="noindex, nofollow, noarchive"><?php endif; ?>
-<link rel="stylesheet" href="../assets/css/site.css"></head>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/scroll-motion.css?v=20261203">
+<script defer src="../assets/js/scroll-motion.js?v=20261203"></script>
+</head>
 <body>
 <main class="container"><div class="empty-state">
   指定された大会情報が見つかりませんでした。<br>
@@ -86,6 +89,8 @@ render_seo_head(
 );
 ?>
 <link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/scroll-motion.css?v=20261203">
+<script defer src="../assets/js/scroll-motion.js?v=20261203"></script>
 <?php if ($showStructuredData): ?>
 <script type="application/ld+json">
 <?= json_encode([

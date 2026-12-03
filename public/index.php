@@ -66,6 +66,8 @@ if (ENABLE_RANKING) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <?php render_seo_head(build_home_title(), SEO_HOME_DESCRIPTION, '/'); ?>
 <link rel="stylesheet" href="../assets/css/site.css?v=20261023-mobilefix">
+<link rel="stylesheet" href="../assets/css/scroll-motion.css?v=20261203">
+<script defer src="../assets/js/scroll-motion.js?v=20261203"></script>
 <style>
 /* From Uiverse.io by Nawsome - https://uiverse.io/Nawsome/odd-rat-61
 MIT License, Copyright (c) Nawsome */

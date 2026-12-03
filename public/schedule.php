@@ -24,6 +24,8 @@ $lastUpdated = format_last_updated($scheduleData['fetched_at'] ?? null);
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <?php render_seo_head(build_schedule_title(), SEO_SCHEDULE_DESCRIPTION, '/schedule.php'); ?>
 <link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/scroll-motion.css?v=20261203">
+<script defer src="../assets/js/scroll-motion.js?v=20261203"></script>
 </head>
 <body>
 
