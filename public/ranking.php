@@ -27,7 +27,10 @@ if (!ENABLE_RANKING) {
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Not Available</title>
 <?php if (!allow_indexing()): ?><meta name="robots" content="noindex, nofollow, noarchive"><?php endif; ?>
-<link rel="stylesheet" href="../assets/css/site.css"></head>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/scroll-motion.css?v=20261203">
+<script defer src="../assets/js/scroll-motion.js?v=20261203"></script>
+</head>
 <body>
 <main class="container"><div class="empty-state">このページは現在利用できません。</div></main>
 </body></html>
@@ -64,6 +67,8 @@ function ranking_tab_url(string $league, ?string $board, ?string $div): string
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <?php render_seo_head(build_ranking_title($selectedDef['title'] ?? null), SEO_RANKING_DESCRIPTION, '/ranking.php'); ?>
 <link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/scroll-motion.css?v=20261203">
+<script defer src="../assets/js/scroll-motion.js?v=20261203"></script>
 </head>
 <body>
 
