@@ -1,0 +1,46 @@
+name: S.LEAGUE motion read-only release preflight
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/motion-release-preflight.yml'
+      - 'ops/sleague-motion-preflight.py'
+  workflow_dispatch:
+    inputs:
+      approved_sha:
+        description: Exact main SHA for the human-approved read-only FTPS verification
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('sleague-motion-test-{0}', github.event.pull_request.number) || 'sleague-full-lolipop-deploy' }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify seven-file patch and test drift guards offline
+        run: python3 -E ops/sleague-motion-preflight.py offline
+      - name: Verify exact approved main
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          test "$APPROVED_SHA" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+      - name: S.LEAGUE read-only FTPS preflight; no upload
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          SLEAGUE_FTP_USER: ${{ secrets.SLEAGUE_FTP_USER || secrets.LOLIPOP_FTP_USERNAME || secrets.LOLIPOP_FTP_USER }}
+          SLEAGUE_FTP_PASSWORD: ${{ secrets.SLEAGUE_FTP_PASSWORD || secrets.LOLIPOP_FTP_PASSWORD }}
+        run: python3 -E ops/sleague-motion-preflight.py preflight
