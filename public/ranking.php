@@ -45,7 +45,7 @@ $lastUpdated = format_last_updated($rankingData['fetched_at'] ?? null);
 
 $defs = ranking_category_definitions();
 $selectedKey = resolve_ranking_category($_GET, $availableKeys);
-$scheduleData = load_schedule_data();
+$scheduleData = load_schedule_data() ?? [];
 $rankingItems = normalize_ranking_round_points_with_schedule($rankingItems, $scheduleData);
 $rows = get_ranking_rows($rankingItems, $selectedKey);
 $selectedDef = $defs[$selectedKey] ?? $defs[RANKING_DEFAULT_CATEGORY];
@@ -140,7 +140,7 @@ function ranking_tab_url(string $league, ?string $board, ?string $div): string
               <th class="ranking-table__th-rank">順位</th>
               <th class="ranking-table__th-name">選手</th>
               <?php
-              $columnCount = max(array_merge([0], array_map(fn($row) => count($row['round_points'] ?? []), $rows)));
+              $columnCount = ranking_display_round_count($rows, count($rankingSummary['rounds'] ?? []));
               for ($col = 1; $col <= $columnCount; $col++):
               ?>
                 <th class="ranking-table__th-round">第<?= $col ?>戦</th>
@@ -154,7 +154,7 @@ function ranking_tab_url(string $league, ?string $board, ?string $div): string
                 <td class="ranking-table__rank"><?= h((string) ($row['rank'] ?? '')) ?></td>
                 <?php
                   $displayName = ranking_display_name($row, $i);
-                  $instagram = sleague_get_verified_instagram($displayName);
+                  $instagram = ENABLE_PLAYER_NAMES ? sleague_get_verified_instagram((string) ($row['name'] ?? '')) : null;
                 ?>
                 <td class="ranking-table__name">
                   <?php if ($instagram): ?>
