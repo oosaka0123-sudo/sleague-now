@@ -352,11 +352,6 @@ function get_ranking_rows(array $rankingItems, string $key): array
     return $rankingItems[$key] ?? [];
 }
 
-/**
- * 指定カテゴリの上位N件を返す(HOME TOP5等での再利用を想定)。
- * ties(同順位)がN件目をまたぐ場合でも、単純に配列の先頭N件を返す
- * (公式サイトのTOP表示も同じ挙動のため、それに合わせる)。
- */
 function normalize_ranking_round_points_with_schedule(array $rankingItems, ?array $scheduleData): array
 {
     if (empty($scheduleData['items'])) {
@@ -391,6 +386,30 @@ function normalize_ranking_round_points_with_schedule(array $rankingItems, ?arra
     return $normalized;
 }
 
+// Keep scheduled rounds, and never discard scored rounds if the schedule is incomplete.
+function ranking_display_round_count(array $rows, int $scheduledCount): int
+{
+    $width = $scheduledCount;
+    foreach ($rows as $row) {
+        $points = $row['round_points'] ?? [];
+        if ($scheduledCount === 0) {
+            $width = max($width, count($points));
+            continue;
+        }
+        foreach ($points as $index => $value) {
+            if ($value !== null && is_numeric($value) && (float) $value !== 0.0) {
+                $width = max($width, $index + 1);
+            }
+        }
+    }
+    return $width;
+}
+
+/**
+ * 指定カテゴリの上位N件を返す(HOME TOP5等での再利用を想定)。
+ * ties(同順位)がN件目をまたぐ場合でも、単純に配列の先頭N件を返す
+ * (公式サイトのTOP表示も同じ挙動のため、それに合わせる)。
+ */
 function get_ranking_top(array $rankingItems, string $key, int $n = 5): array
 {
     return array_slice(get_ranking_rows($rankingItems, $key), 0, $n);
